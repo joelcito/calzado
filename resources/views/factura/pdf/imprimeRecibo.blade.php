@@ -70,6 +70,12 @@
             height: 80px;
         }
 
+        .header img.logo-vmoda {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+        }
+
         /* CONTENIDO IZQUIERDO */
         .header-left {
             position: absolute;
@@ -92,7 +98,7 @@
         .header-right {
             position: absolute;
             top: 5px;
-            right: 10px;
+            right: 70px;
             /* font-size: 11pt; */
             /* font-weight: bold; */
             text-align: right;
@@ -109,6 +115,7 @@
 
     <div class="header">
         @include('partials.logoDocumento', ['soloImagen' => true, 'clase' => 'logo', 'alto' => 76])
+        @include('partials.logoDocumento', ['soloImagen' => true, 'clase' => 'logo-vmoda', 'alto' => 76, 'logoVmoda' => true])
         <div class="header-left">
             <h2>{{ 'VENTA N°' }} {{ $factura->numero_recibo }}</h2>
             <p>Fecha de venta: {{ $factura->fecha }}</p>

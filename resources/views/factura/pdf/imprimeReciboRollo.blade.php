@@ -355,7 +355,7 @@
     =========================================== --}}
 
     <div class="header">
-        @include('partials.cabeceraDocumento', ['tituloDocumento' => 'VENTA N.º '.$factura->numero_recibo, 'compacto' => true, 'mostrarFecha' => false])
+        @include('partials.cabeceraDocumento', ['tituloDocumento' => 'VENTA N.º '.$factura->numero_recibo, 'compacto' => true, 'mostrarFecha' => false, 'mostrarLogoVmoda' => true])
 
         <p>
             <strong>{{ $sucursal->nombre }}</strong>

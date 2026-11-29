@@ -1427,10 +1427,10 @@
 
                 if (arrayProductoCar.length > 0) {
 
-                    if(
-                        $('#cliente_id_escogido').val() != null &&
-                        $('#cliente_id_escogido').val() != ''
-                    ){
+                    // if(
+                    //     $('#cliente_id_escogido').val() != null &&
+                    //     $('#cliente_id_escogido').val() != ''
+                    // ){
 
                         // Obtén el botón y el icono de carga
                         var boton = $("#boton_enviar_recibo");
@@ -1489,16 +1489,16 @@
 
                             }
                         })
-                    }else{
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error!',
-                            text: "Debe seleccionar un cliente!",
-                            showConfirmButton: false,
-                            timer: 5000,
-                            timerProgressBar: true
-                        })
-                    }
+                    // }else{
+                    //     Swal.fire({
+                    //         icon: 'error',
+                    //         title: 'Error!',
+                    //         text: "Debe seleccionar un cliente!",
+                    //         showConfirmButton: false,
+                    //         timer: 5000,
+                    //         timerProgressBar: true
+                    //     })
+                    // }
                 } else {
                     Swal.fire({
                         icon: 'error',

@@ -12,5 +12,10 @@
                 <div style="font-size: 8px; color: #788491; margin-top: 3px;">Generado: {{ now()->format('d/m/Y H:i') }}</div>
             @endif
         </td>
+        @if ($mostrarLogoVmoda ?? false)
+            <td style="width: 36px; border: 0; padding: 0 0 8px 4px; background: white; vertical-align: middle; text-align: right;">
+                @include('partials.logoDocumento', ['soloImagen' => true, 'logoVmoda' => true, 'alto' => ($compacto ?? false) ? 36 : 58])
+            </td>
+        @endif
     </tr>
 </table>

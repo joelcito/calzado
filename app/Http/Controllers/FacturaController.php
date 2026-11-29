@@ -110,30 +110,26 @@ class FacturaController extends Controller
 
                 // dd($request->all());
 
-                $usuario = Auth::user();
-                $carroVentas = $request->input('carrito');
-                $cliente_id = $request->input('cliente_id');
+                $usuario             = Auth::user();
+                $carroVentas         = $request->input('carrito');
+                $cliente_id          = $request->input('cliente_id');
                 $descuento_adicional = $request->input('descuento_adicional');
-                $monto_total = (float) $request->input('monto_total');
-                $tipo_pago_pagado = $request->input('tipo_pago_pagado');
-                $monto_total_pagado = (float) $request->input('monto_total_pagado');
-                $monto_pagado = (float) $request->input('monto_pagado');
-                $descripcion = $request->input('descripcion');
-                $tipo_pago_pagado_2 = $request->input('tipo_pago_pagado_2');
-                $monto_pagado_2 = $request->input('monto_pagado_2');
+                $monto_total         = (float) $request->input('monto_total');
+                $tipo_pago_pagado    = $request->input('tipo_pago_pagado');
+                $monto_total_pagado  = (float) $request->input('monto_total_pagado');
+                $monto_pagado        = (float) $request->input('monto_pagado');
+                $descripcion         = $request->input('descripcion');
+                $tipo_pago_pagado_2  = $request->input('tipo_pago_pagado_2');
+                $monto_pagado_2      = $request->input('monto_pagado_2');
 
-                $cliente = Cliente::with('sucursal')->find($cliente_id);
+                // AQUI VERIFICAMOS EL CLIENTE
+                if(is_null($cliente_id)){
+                    $cliente_id = config('control.CLIENTE_ID');
+                }
+
+                $cliente         = Cliente::with('sucursal')->find($cliente_id);
                 $sucursal_objeto = $usuario->sucursal;
-                $sucursal_id = $sucursal_objeto->id;
-
-                // if($descuento_adicional > 0){
-                //     $totalSubTotales = 0;
-                //     foreach ($carroVentas as $item)
-                //         $totalSubTotales += (float) $item['subTotal'];
-
-                //     $descuento_adicional = $totalSubTotales - $monto_total;
-
-                // }
+                $sucursal_id     = $sucursal_objeto->id;
 
                 // PREGUNTAMOS POR LA CAJA
                 $caja = new Caja;
@@ -144,17 +140,6 @@ class FacturaController extends Controller
 
                     return $data;
                 }
-
-                // //PREGUNTAMOS SI PAGO TODO O NO
-                // if ($monto_final < $monto_total) {
-                //     $data['estado'] = false;
-                //     $data['text'] = 'DEBE CANCELAR LA TOTALIDAD DE LA VENTA';
-                //     return $data;
-                // } elseif ($monto_final > $monto_total) {
-                //     $data['estado'] = false;
-                //     $data['text'] = 'EL MONTO PROPORCIONADO EXEDE AL MONTO DE LA VENTA';
-                //     return $data;
-                // }
 
                 // AQUI ES PARA QUE PAGUE TOTAL O SOLO UN PAGO
                 if (($monto_pagado + $monto_pagado_2) > $monto_total) {

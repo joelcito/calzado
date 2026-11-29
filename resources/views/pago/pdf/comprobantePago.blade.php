@@ -141,6 +141,9 @@
             @endif
 
         </td>
+        <td style="width: 48px; padding: 0 0 8px 10px; border: 0; vertical-align: middle; text-align: right;">
+            @include('partials.logoDocumento', ['soloImagen' => true, 'alto' => 54, 'logoVmoda' => true])
+        </td>
     </tr>
 </table>
     {{-- <div class="section-title">Señor(es): </div> --}}
