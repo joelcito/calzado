@@ -45,23 +45,24 @@
                         @endif
                     </td>
                     <td>
-                        <a href="{{ route('factura.reciboImagen', ['factura_id' => $fac->id]) }}"
-                            class="btn btn-success btn-sm tamanio_boton btn-icon" title="Descargar o compartir recibo por WhatsApp">
-                            <i class="fa fa-image" aria-hidden="true"></i>
-                        </a>
-                        <a href="{{ url('factura/imprimeRecibo', [$fac->id]) }}" target="_blank"
-                            class="btn btn-info btn-sm btn-icon tamanio_boton" title="Imprime Recibo"><i
-                                class="fa fa-file-pdf"></i></a>
-                        @if (is_null($fac->estado) && $fac->facturado == 'No' && $fac->sucursal_id == Auth::user()->sucursal_id && (Auth::user()->rol_id != 2 || $fac->usuario_creador_id == Auth::id()))
-                            <button type="button" class="btn btn-warning btn-sm btn-icon tamanio_boton" title="Editar venta" onclick="editarVenta({{ $fac->id }})"><i class="fa fa-edit"></i></button>
+                        @if (is_null($fac->estado))
+                            <a href="{{ route('factura.reciboImagen', ['factura_id' => $fac->id]) }}"
+                                class="btn btn-success btn-sm tamanio_boton btn-icon" title="Descargar o compartir recibo por WhatsApp">
+                                <i class="fa fa-image" aria-hidden="true"></i>
+                            </a>
+                            <a href="{{ url('factura/imprimeRecibo', [$fac->id]) }}" target="_blank"
+                                class="btn btn-info btn-sm btn-icon tamanio_boton" title="Imprime Recibo"><i
+                                    class="fa fa-file-pdf"></i></a>
+                            @if (is_null($fac->estado) && $fac->facturado == 'No' && $fac->sucursal_id == Auth::user()->sucursal_id && (Auth::user()->rol_id != 2 || $fac->usuario_creador_id == Auth::id()))
+                                <button type="button" class="btn btn-warning btn-sm btn-icon tamanio_boton" title="Editar venta" onclick="editarVenta({{ $fac->id }})"><i class="fa fa-edit"></i></button>
+                            @endif
+                            <a href="{{ url('factura/imprimeReciboRollo', [$fac->id]) }}" target="_blank"
+                                class="btn btn-primary btn-sm btn-icon tamanio_boton" title="Imprime Rollo"><i
+                                    class="fa fa-file-pdf"></i></a>
+                            @rol(1)
+                                <button class="btn btn-danger btn-sm btn-icon tamanio_boton" onclick="anularRecibo('{{ $fac->numero_recibo }}', '{{ $fac->id }}')"><i class="fa fa-trash"></i></button>
+                            @endrol
                         @endif
-                        <a href="{{ url('factura/imprimeReciboRollo', [$fac->id]) }}" target="_blank"
-                            class="btn btn-primary btn-sm btn-icon tamanio_boton" title="Imprime Rollo"><i
-                                class="fa fa-file-pdf"></i></a>
-                        @rol(1)
-                        <button class="btn btn-danger btn-sm btn-icon tamanio_boton"
-                            onclick="anularRecibo('{{ $fac->numero_recibo }}', '{{ $fac->id }}')"><i class="fa fa-trash"></i></button>
-                        @endrol
                     </td>
                 </tr>
             @empty
