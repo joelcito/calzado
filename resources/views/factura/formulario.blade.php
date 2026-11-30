@@ -155,7 +155,7 @@
                                                                     <label class="required fw-semibold fs-6 mb-2">Cantidad</label>
                                                                     <input type="number" class="form-control form-control-sm"
                                                                         id="cantidad_venta" name="cantidad_venta" required
-                                                                        onchange="calcularPrecioTotal()" onclick="this.select();">
+                                                                        onchange="calcularPrecioTotal()" onclick="this.select();" step="any">
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -328,7 +328,7 @@
                                                         <label class="required">Monto Pagado</label>
                                                         <input type="number" class="form-control form-control-sm"
                                                             id="monto_pagado_recibo" name="monto_pagado_recibo" value="0"
-                                                            onkeyup="caluclarCambioRecibo(this)">
+                                                            onkeyup="caluclarCambioRecibo(this)" step="any">
                                                     </div>
                                                     <div class="col-md-4">
                                                         <label class="required">Monto Venta</label>
@@ -349,7 +349,7 @@
                                                         <label class="">Monto Pagado 2</label>
                                                         <input type="number" class="form-control form-control-sm"
                                                             id="monto_pagado_recibo_2" name="monto_pagado_recibo_2" value="0"
-                                                            onkeyup="caluclarCambioRecibo2(this)">
+                                                            onkeyup="caluclarCambioRecibo2(this)" step="any">
                                                     </div>
                                                 </div>
                                             </form>
