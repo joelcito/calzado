@@ -38,6 +38,10 @@
                         {{-- {{ $factura->numero_factura ?? $factura->numero_recibo }} --}}
                     </td>
                     <td>
+                        <a href="{{ route('factura.reciboImagen', ['factura_id' => $factura->id]) }}"
+                            class="btn btn-success btn-sm tamanio_boton btn-icon" title="Descargar o compartir recibo por WhatsApp">
+                            <i class="fa fa-image" aria-hidden="true"></i>
+                        </a>
                         <button class="btn btn-icon btn-sm btn-info btn-circle" title="Registrar Pago"
                             onclick="registrarPago({{ json_encode($factura) }})"><i class="fa fa-dollar"></i></button>
                     </td>
